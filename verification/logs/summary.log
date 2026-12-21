@@ -1,0 +1,12 @@
+=== RISC-V RV32I 5-STAGE PIPELINE SELF-CHECKING VERIFICATION SUMMARY ===
+Simulator:        Icarus Verilog version 12.0 (devel) (s20150603-1110-g18392a46)
+SVA Linter:       Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+Directed Suites:  18 (T01..T18)
+Random Suites:    3 seeds x 500 = 1500 instructions
+Golden Match:     21/21 suites (1646 instructions, mismatches=0)
+Checker (P1-P8):  8/8 properties, failures=0
+ISA Coverage:     37/37 RV32I instructions
+Forwarding Cov:   4/4 paths (EX->EX=77, WB->EX=98, WB->MEM=44, WB->ID=75)
+Hazard & Branch:  Stalls=6, BrTaken=49, BrNotTaken=52, JAL=38, JALR=1
+SVA Assertions:   6/6 compiled cleanly (status=PASS)
+OVERALL STATUS:   PASS (9527.1 ms)

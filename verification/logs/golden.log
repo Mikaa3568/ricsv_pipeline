@@ -1,0 +1,21 @@
+[PASS] T01_x0_protection              | inst=  6 | gold_steps=  8 | pc=0x00000028 | diffs=0
+[PASS] T02_rtype_arith                | inst=  8 | gold_steps= 10 | pc=0x00000030 | diffs=0
+[PASS] T03_rtype_logic_shift          | inst=  9 | gold_steps= 11 | pc=0x00000034 | diffs=0
+[PASS] T04_itype_alu                  | inst=  8 | gold_steps= 10 | pc=0x00000030 | diffs=0
+[PASS] T05_itype_shifts               | inst=  7 | gold_steps=  9 | pc=0x0000002c | diffs=0
+[PASS] T06_lui_auipc                  | inst=  4 | gold_steps=  6 | pc=0x00000020 | diffs=0
+[PASS] T07_mem_word_sw_lw             | inst=  8 | gold_steps= 10 | pc=0x00000030 | diffs=0
+[PASS] T08_mem_half_sh_lh_lhu         | inst=  8 | gold_steps= 10 | pc=0x00000030 | diffs=0
+[PASS] T09_mem_byte_sb_lb_lbu         | inst= 11 | gold_steps= 13 | pc=0x0000003c | diffs=0
+[PASS] T10_fwd_ex_to_ex               | inst=  5 | gold_steps=  7 | pc=0x00000024 | diffs=0
+[PASS] T11_fwd_memwb_to_ex            | inst=  5 | gold_steps=  7 | pc=0x00000024 | diffs=0
+[PASS] T12_fwd_wb_to_mem_lw_sw        | inst=  5 | gold_steps=  7 | pc=0x00000024 | diffs=0
+[PASS] T13_fwd_wb_to_id_bypass        | inst=  4 | gold_steps=  6 | pc=0x00000020 | diffs=0
+[PASS] T14_load_use_stall             | inst=  5 | gold_steps=  7 | pc=0x00000024 | diffs=0
+[PASS] T15_no_false_stall_non_consumer | inst=  5 | gold_steps=  7 | pc=0x00000024 | diffs=0
+[PASS] T16_branches_all_6             | inst= 16 | gold_steps= 12 | pc=0x00000050 | diffs=0
+[PASS] T17_jump_jal_jalr              | inst=  8 | gold_steps=  6 | pc=0x00000030 | diffs=0
+[PASS] T18_fibonacci_stress           | inst= 24 | gold_steps= 46 | pc=0x00000070 | diffs=0
+[PASS] rand_seed_42                   | inst=500 | gold_steps=465 | pc=0x000007e0 | diffs=0
+[PASS] rand_seed_1337                 | inst=500 | gold_steps=479 | pc=0x000007e0 | diffs=0
+[PASS] rand_seed_2026                 | inst=500 | gold_steps=447 | pc=0x000007e0 | diffs=0

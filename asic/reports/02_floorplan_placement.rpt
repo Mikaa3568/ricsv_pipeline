@@ -1,0 +1,108 @@
+[WARNING IFP-0028] Core area lower left (22.000, 22.000) snapped to (22.040, 22.400).
+[INFO IFP-0001] Added 215 rows of 1591 site FreePDK45_38x28_10R_NP_162NW_34O.
+[INFO TAP-0004] Inserted 430 endcaps.
+[INFO TAP-0005] Inserted 217 tapcells.
+[INFO PPL-0001] Number of available slots 224
+[INFO PPL-0002] Number of I/O             138
+[INFO PPL-0003] Number of I/O w/sink      138
+[INFO PPL-0004] Number of I/O w/o sink    0
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 34602.21 um.
+[INFO PDN-0001] Inserting grid: grid
+[INFO GPL-0005] Execute conjugate gradient initial placement.
+[INFO GPL-0002] DBU: 2000
+[INFO GPL-0003] SiteSize: (  0.190  1.400 ) um
+[INFO GPL-0004] CoreBBox: ( 22.040 22.400 ) ( 324.330 323.400 ) um
+[INFO GPL-0032] Initializing region: Top-level
+[INFO GPL-0006] Number of instances:             16010
+[INFO GPL-0007] Movable instances:               15363
+[INFO GPL-0008] Fixed instances:                   647
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                  18788
+[INFO GPL-0011] Number of pins:                  61366
+[INFO GPL-0012] Die BBox:  (  0.000  0.000 ) ( 346.410 346.410 ) um
+[INFO GPL-0013] Core BBox: ( 22.040 22.400 ) ( 324.330 323.400 ) um
+[INFO GPL-0016] Core area:                   90989.290 um^2
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                 90989.290 um^2
+[INFO GPL-0017] Fixed instances area:          172.102 um^2
+[INFO GPL-0018] Movable instances area:      33863.262 um^2
+[INFO GPL-0019] Utilization:                    37.287 %
+[INFO GPL-0020] Standard cells area:         33863.262 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.00111876 HPWL: 231565920
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.00091615 HPWL: 218758826
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00131791 HPWL: 218132351
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.00070495 HPWL: 217874858
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.00062399 HPWL: 217019924
+[InitialPlace]  Iter: 6 conjugate gradient residual: 0.00060685 HPWL: 216269555
+[InitialPlace]  Iter: 7 conjugate gradient residual: 0.00059080 HPWL: 215315149
+[InitialPlace]  Iter: 8 conjugate gradient residual: 0.00053597 HPWL: 214652296
+[InitialPlace]  Iter: 9 conjugate gradient residual: 0.00057312 HPWL: 213855306
+[InitialPlace]  Iter: 10 conjugate gradient residual: 0.00035541 HPWL: 213160198
+[InitialPlace]  Iter: 11 conjugate gradient residual: 0.00043159 HPWL: 212656712
+[InitialPlace]  Iter: 12 conjugate gradient residual: 0.00032704 HPWL: 211995528
+[InitialPlace]  Iter: 13 conjugate gradient residual: 0.00039350 HPWL: 211727568
+[InitialPlace]  Iter: 14 conjugate gradient residual: 0.00031288 HPWL: 211584954
+[InitialPlace]  Iter: 15 conjugate gradient residual: 0.00036214 HPWL: 211475790
+[InitialPlace]  Iter: 16 conjugate gradient residual: 0.00028127 HPWL: 211324057
+[InitialPlace]  Iter: 17 conjugate gradient residual: 0.00028965 HPWL: 211083472
+[InitialPlace]  Iter: 18 conjugate gradient residual: 0.00028302 HPWL: 211044545
+[InitialPlace]  Iter: 19 conjugate gradient residual: 0.00026782 HPWL: 210894480
+[InitialPlace]  Iter: 20 conjugate gradient residual: 0.00024146 HPWL: 210784382
+[INFO GPL-0033] Initializing Nesterov region: Top-level
+[INFO GPL-0023] Placement target density:       0.4200
+[INFO GPL-0024] Movable insts average area:      2.204 um^2
+[INFO GPL-0025] Ideal bin area:                  5.248 um^2
+[INFO GPL-0026] Ideal bin count:                 17337
+[INFO GPL-0027] Total bin area:              90989.290 um^2
+[INFO GPL-0028] Bin count (X, Y):         128 ,    128
+[INFO GPL-0029] Bin size (W * H):       2.362 *  2.352 um
+[INFO GPL-0030] Number of bins:                  16384
+[INFO GPL-0007] Execute nesterov global placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+[INFO GPL-0101]    Iter: 308, overflow: 0.632, keep resizer changes at: 1, HPWL: 359885612
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+[INFO GPL-0101]    Iter: 427, overflow: 0.195, keep resizer changes at: 1, HPWL: 507084155
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+[INFO GPL-1001] Global placement finished at iteration 479
+[INFO GPL-1002] Placed Cell Area            34943.6236
+[INFO GPL-1003] Available Free Area         90817.1880
+[INFO GPL-1004] Minimum Feasible Density        0.3800 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.4275
+[INFO GPL-1008]     - For 80% usage of free space: 0.4810
+[INFO GPL-1009]     - For 50% usage of free space: 0.7695
+[INFO GPL-1011] Original area (um^2): 33863.26
+[INFO GPL-1013] Total timing-driven delta area: 1080.36 (+3.19%)
+[INFO GPL-1014] Final placement area: 34943.62 (+3.19%)
+Placement Analysis
+total displacement      16155.8 u
+average displacement        1.0 u
+max displacement            5.8 u
+original HPWL          268513.6 u
+legalized HPWL         283763.4 u
+delta HPWL                    6 %
+Placement Analysis
+total displacement        687.4 u
+average displacement        0.0 u
+max displacement            4.6 u
+original HPWL          294454.9 u
+legalized HPWL         294669.2 u
+delta HPWL                    0 %
+Placement Analysis
+total displacement          0.0 u
+average displacement        0.0 u
+max displacement            0.0 u
+original HPWL          294669.2 u
+legalized HPWL         294669.2 u
+delta HPWL                    0 %
+Placement Analysis
+total displacement          4.1 u
+average displacement        0.0 u
+max displacement            2.5 u
+original HPWL          294669.7 u
+legalized HPWL         294672.3 u
+delta HPWL                    0 %

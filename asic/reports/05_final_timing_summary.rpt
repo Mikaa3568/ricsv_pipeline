@@ -1,0 +1,12 @@
+tns max 0.00
+wns max 0.00
+worst slack max 0.18
+worst slack min 0.03
+Clock core_clk
+   0.29 source latency _30283_/CK ^
+  -0.27 target latency _27078_/CK ^
+   0.05 clock uncertainty
+   0.00 CRPR
+--------------
+   0.07 setup skew
+

@@ -1,0 +1,8 @@
+[KLayout] Reading DEF: out/PROCESSOR_PIPELINE.def
+[KLayout] DEF loaded: dbu=0.0005, top.dbbox=(0,0;346.41,346.41)
+[KLayout] Loading Standard-Cell GDS: /pdk/gds/NangateOpenCellLibrary.gds
+[KLayout] REPLACED stdcells: 66, MISSING stdcells: 0
+[KLayout] FINAL top dbbox: (0,0;346.41,346.41)
+[KLayout] top cells (1): ['PROCESSOR_PIPELINE']
+[KLayout] DFFR_X1 dbbox: (-0.115,-0.115;3.915,1.515)
+>>> [KLAYOUT NANGATE45 SUCCESS] Final GDSII written to out/PROCESSOR_PIPELINE_NANGATE45.gds <<<

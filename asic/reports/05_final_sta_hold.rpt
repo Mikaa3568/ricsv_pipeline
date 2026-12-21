@@ -1,0 +1,47 @@
+[WARNING STA-0168] unknown field nets.
+Startpoint: _26902_ (rising edge-triggered flip-flop clocked by core_clk)
+Endpoint: _30273_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock core_clk (rise edge)
+                          0.00    0.00   clock source latency
+     1   40.22    0.00    0.00    0.00 ^ clock (in)
+                  0.01    0.01    0.01 ^ clkbuf_0_clock/A (CLKBUF_X3)
+     4   51.89    0.04    0.07    0.08 ^ clkbuf_0_clock/Z (CLKBUF_X3)
+                  0.04    0.00    0.08 ^ clkbuf_2_0_0_clock/A (CLKBUF_X3)
+     4   32.04    0.03    0.07    0.14 ^ clkbuf_2_0_0_clock/Z (CLKBUF_X3)
+                  0.03    0.00    0.15 ^ clkbuf_4_3__f_clock/A (CLKBUF_X3)
+     8   43.54    0.03    0.07    0.21 ^ clkbuf_4_3__f_clock/Z (CLKBUF_X3)
+                  0.03    0.00    0.22 ^ clkbuf_leaf_12_clock/A (CLKBUF_X3)
+    20   29.92    0.03    0.06    0.28 ^ clkbuf_leaf_12_clock/Z (CLKBUF_X3)
+                  0.03    0.00    0.28 ^ _26902_/CK (DFFR_X1)
+     1    2.86    0.01    0.10    0.37 v _26902_/Q (DFFR_X1)
+                  0.01    0.00    0.37 v _30273_/D (DFFR_X1)
+                                  0.37   data arrival time
+
+                          0.00    0.00   clock core_clk (rise edge)
+                          0.00    0.00   clock source latency
+     1   40.22    0.00    0.00    0.00 ^ clock (in)
+                  0.01    0.01    0.01 ^ clkbuf_0_clock/A (CLKBUF_X3)
+     4   51.89    0.04    0.07    0.08 ^ clkbuf_0_clock/Z (CLKBUF_X3)
+                  0.04    0.00    0.08 ^ clkbuf_2_2_0_clock/A (CLKBUF_X3)
+     4   31.78    0.03    0.06    0.14 ^ clkbuf_2_2_0_clock/Z (CLKBUF_X3)
+                  0.03    0.00    0.15 ^ clkbuf_4_9__f_clock/A (CLKBUF_X3)
+    13   50.48    0.04    0.07    0.22 ^ clkbuf_4_9__f_clock/Z (CLKBUF_X3)
+                  0.04    0.00    0.22 ^ clkbuf_leaf_21_clock/A (CLKBUF_X3)
+    21   30.49    0.03    0.06    0.29 ^ clkbuf_leaf_21_clock/Z (CLKBUF_X3)
+                  0.03    0.00    0.29 ^ _30273_/CK (DFFR_X1)
+                          0.05    0.34   clock uncertainty
+                          0.00    0.34   clock reconvergence pessimism
+                          0.01    0.34   library hold time
+                                  0.34   data required time
+-----------------------------------------------------------------------------
+                                  0.34   data required time
+                                 -0.37   data arrival time
+-----------------------------------------------------------------------------
+                                  0.03   slack (MET)
+
+

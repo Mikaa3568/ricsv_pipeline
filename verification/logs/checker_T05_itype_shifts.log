@@ -1,0 +1,8 @@
+P1_x0_zero 24 0
+P2_pc_align 23 0
+P3_reset 3 0
+P4_load_use_stall 0 0
+P5_branch_flush 4 0
+P6_mem_mutex 23 0
+P7_fwd_legality 23 0
+P8_no_x_state 26 0

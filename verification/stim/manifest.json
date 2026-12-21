@@ -1,0 +1,196 @@
+{
+  "total_directed": 18,
+  "total_random_suites": 3,
+  "total_random_instructions": 1500,
+  "suites": [
+    {
+      "name": "T01_x0_protection",
+      "category": "directed",
+      "description": "Bảo vệ x0 cứng bằng 0 qua mọi lệnh ghi",
+      "instruction_count": 6,
+      "halt_pc": 32,
+      "halt_pc_hex": "0x00000020",
+      "hex_file": "D:\\hoctap\\ki 7\\do_an_thiet_ke_1\\Risc_v_Pipeline\\verification\\stim\\T01_x0_protection.hex"
+    },
+    {
+      "name": "T02_rtype_arith",
+      "category": "directed",
+      "description": "Kiểm chứng nhóm R-type ADD, SUB, SLT, SLTU",
+      "instruction_count": 8,
+      "halt_pc": 40,
+      "halt_pc_hex": "0x00000028",
+      "hex_file": "D:\\hoctap\\ki 7\\do_an_thiet_ke_1\\Risc_v_Pipeline\\verification\\stim\\T02_rtype_arith.hex"
+    },
+    {
+      "name": "T03_rtype_logic_shift",
+      "category": "directed",
+      "description": "Kiểm chứng AND, OR, XOR, SLL, SRL, SRA",
+      "instruction_count": 9,
+      "halt_pc": 44,
+      "halt_pc_hex": "0x0000002c",
+      "hex_file": "D:\\hoctap\\ki 7\\do_an_thiet_ke_1\\Risc_v_Pipeline\\verification\\stim\\T03_rtype_logic_shift.hex"
+    },
+    {
+      "name": "T04_itype_alu",
+      "category": "directed",
+      "description": "Kiểm chứng ADDI, SLTI, SLTIU, XORI, ORI, ANDI",
+      "instruction_count": 8,
+      "halt_pc": 40,
+      "halt_pc_hex": "0x00000028",
+      "hex_file": "D:\\hoctap\\ki 7\\do_an_thiet_ke_1\\Risc_v_Pipeline\\verification\\stim\\T04_itype_alu.hex"
+    },
+    {
+      "name": "T05_itype_shifts",
+      "category": "directed",
+      "description": "Kiểm chứng SLLI, SRLI, SRAI trên số dương và âm",
+      "instruction_count": 7,
+      "halt_pc": 36,
+      "halt_pc_hex": "0x00000024",
+      "hex_file": "D:\\hoctap\\ki 7\\do_an_thiet_ke_1\\Risc_v_Pipeline\\verification\\stim\\T05_itype_shifts.hex"
+    },
+    {
+      "name": "T06_lui_auipc",
+      "category": "directed",
+      "description": "Kiểm chứng LUI và AUIPC (nạp 20 bit cao + PC hiện tại)",
+      "instruction_count": 4,
+      "halt_pc": 24,
+      "halt_pc_hex": "0x00000018",
+      "hex_file": "D:\\hoctap\\ki 7\\do_an_thiet_ke_1\\Risc_v_Pipeline\\verification\\stim\\T06_lui_auipc.hex"
+    },
+    {
+      "name": "T07_mem_word_sw_lw",
+      "category": "directed",
+      "description": "Kiểm chứng SW và LW trên nhiều địa chỉ RAM",
+      "instruction_count": 8,
+      "halt_pc": 40,
+      "halt_pc_hex": "0x00000028",
+      "hex_file": "D:\\hoctap\\ki 7\\do_an_thiet_ke_1\\Risc_v_Pipeline\\verification\\stim\\T07_mem_word_sw_lw.hex"
+    },
+    {
+      "name": "T08_mem_half_sh_lh_lhu",
+      "category": "directed",
+      "description": "Kiểm chứng SH, LH (có dấu), LHU (không dấu)",
+      "instruction_count": 8,
+      "halt_pc": 40,
+      "halt_pc_hex": "0x00000028",
+      "hex_file": "D:\\hoctap\\ki 7\\do_an_thiet_ke_1\\Risc_v_Pipeline\\verification\\stim\\T08_mem_half_sh_lh_lhu.hex"
+    },
+    {
+      "name": "T09_mem_byte_sb_lb_lbu",
+      "category": "directed",
+      "description": "Kiểm chứng SB, LB (có dấu), LBU (không dấu) cả 4 byte lane",
+      "instruction_count": 11,
+      "halt_pc": 52,
+      "halt_pc_hex": "0x00000034",
+      "hex_file": "D:\\hoctap\\ki 7\\do_an_thiet_ke_1\\Risc_v_Pipeline\\verification\\stim\\T09_mem_byte_sb_lb_lbu.hex"
+    },
+    {
+      "name": "T10_fwd_ex_to_ex",
+      "category": "directed",
+      "description": "Kiểm chứng Forwarding EX/MEM -> EX đạt 0 stall",
+      "instruction_count": 5,
+      "halt_pc": 28,
+      "halt_pc_hex": "0x0000001c",
+      "hex_file": "D:\\hoctap\\ki 7\\do_an_thiet_ke_1\\Risc_v_Pipeline\\verification\\stim\\T10_fwd_ex_to_ex.hex"
+    },
+    {
+      "name": "T11_fwd_memwb_to_ex",
+      "category": "directed",
+      "description": "Kiểm chứng Forwarding MEM/WB -> EX (khoảng cách 2 lệnh)",
+      "instruction_count": 5,
+      "halt_pc": 28,
+      "halt_pc_hex": "0x0000001c",
+      "hex_file": "D:\\hoctap\\ki 7\\do_an_thiet_ke_1\\Risc_v_Pipeline\\verification\\stim\\T11_fwd_memwb_to_ex.hex"
+    },
+    {
+      "name": "T12_fwd_wb_to_mem_lw_sw",
+      "category": "directed",
+      "description": "Kiểm chứng Forwarding WB -> MEM cho cặp LW theo sau SW",
+      "instruction_count": 5,
+      "halt_pc": 28,
+      "halt_pc_hex": "0x0000001c",
+      "hex_file": "D:\\hoctap\\ki 7\\do_an_thiet_ke_1\\Risc_v_Pipeline\\verification\\stim\\T12_fwd_wb_to_mem_lw_sw.hex"
+    },
+    {
+      "name": "T13_fwd_wb_to_id_bypass",
+      "category": "directed",
+      "description": "Kiểm chứng Bypass nội bộ WB -> ID trong REG_FILE (khoảng cách 3 chu kỳ)",
+      "instruction_count": 4,
+      "halt_pc": 24,
+      "halt_pc_hex": "0x00000018",
+      "hex_file": "D:\\hoctap\\ki 7\\do_an_thiet_ke_1\\Risc_v_Pipeline\\verification\\stim\\T13_fwd_wb_to_id_bypass.hex"
+    },
+    {
+      "name": "T14_load_use_stall",
+      "category": "directed",
+      "description": "Kiểm chứng phát hiện Load-Use Hazard (đúng 1 nhịp stall)",
+      "instruction_count": 5,
+      "halt_pc": 28,
+      "halt_pc_hex": "0x0000001c",
+      "hex_file": "D:\\hoctap\\ki 7\\do_an_thiet_ke_1\\Risc_v_Pipeline\\verification\\stim\\T14_load_use_stall.hex"
+    },
+    {
+      "name": "T15_no_false_stall_non_consumer",
+      "category": "directed",
+      "description": "Kiểm chứng không phát sinh stall giả với LUI/AUIPC/JAL",
+      "instruction_count": 5,
+      "halt_pc": 28,
+      "halt_pc_hex": "0x0000001c",
+      "hex_file": "D:\\hoctap\\ki 7\\do_an_thiet_ke_1\\Risc_v_Pipeline\\verification\\stim\\T15_no_false_stall_non_consumer.hex"
+    },
+    {
+      "name": "T16_branches_all_6",
+      "category": "directed",
+      "description": "Kiểm chứng đủ 6 lệnh rẽ nhánh BEQ, BNE, BLT, BGE, BLTU, BGEU",
+      "instruction_count": 16,
+      "halt_pc": 72,
+      "halt_pc_hex": "0x00000048",
+      "hex_file": "D:\\hoctap\\ki 7\\do_an_thiet_ke_1\\Risc_v_Pipeline\\verification\\stim\\T16_branches_all_6.hex"
+    },
+    {
+      "name": "T17_jump_jal_jalr",
+      "category": "directed",
+      "description": "Kiểm chứng nhảy không điều kiện JAL và JALR (có xóa bit LSB)",
+      "instruction_count": 8,
+      "halt_pc": 40,
+      "halt_pc_hex": "0x00000028",
+      "hex_file": "D:\\hoctap\\ki 7\\do_an_thiet_ke_1\\Risc_v_Pipeline\\verification\\stim\\T17_jump_jal_jalr.hex"
+    },
+    {
+      "name": "T18_fibonacci_stress",
+      "category": "directed",
+      "description": "Kiểm chứng chương trình gốc 25 lệnh tính Fibonacci F(6)=8",
+      "instruction_count": 24,
+      "halt_pc": 104,
+      "halt_pc_hex": "0x00000068",
+      "hex_file": "D:\\hoctap\\ki 7\\do_an_thiet_ke_1\\Risc_v_Pipeline\\verification\\stim\\T18_fibonacci_stress.hex"
+    },
+    {
+      "name": "rand_seed_42",
+      "category": "random",
+      "description": "500 lệnh RV32I ngẫu nhiên (seed=42)",
+      "instruction_count": 500,
+      "halt_pc": 2008,
+      "halt_pc_hex": "0x000007d8",
+      "hex_file": "D:\\hoctap\\ki 7\\do_an_thiet_ke_1\\Risc_v_Pipeline\\verification\\stim\\rand_seed_42.hex"
+    },
+    {
+      "name": "rand_seed_1337",
+      "category": "random",
+      "description": "500 lệnh RV32I ngẫu nhiên (seed=1337)",
+      "instruction_count": 500,
+      "halt_pc": 2008,
+      "halt_pc_hex": "0x000007d8",
+      "hex_file": "D:\\hoctap\\ki 7\\do_an_thiet_ke_1\\Risc_v_Pipeline\\verification\\stim\\rand_seed_1337.hex"
+    },
+    {
+      "name": "rand_seed_2026",
+      "category": "random",
+      "description": "500 lệnh RV32I ngẫu nhiên (seed=2026)",
+      "instruction_count": 500,
+      "halt_pc": 2008,
+      "halt_pc_hex": "0x000007d8",
+      "hex_file": "D:\\hoctap\\ki 7\\do_an_thiet_ke_1\\Risc_v_Pipeline\\verification\\stim\\rand_seed_2026.hex"
+    }
+  ]
+}

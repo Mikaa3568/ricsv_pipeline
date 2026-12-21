@@ -1,0 +1,85 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "1. [OpenROAD] Run Full RTL-to-GDSII Flow (Nangate45 45nm)",
+            "type": "process",
+            "command": "wsl.exe",
+            "args": [
+                "-d",
+                "Ubuntu",
+                "--cd",
+                "${workspaceFolder}/asic",
+                "--",
+                "bash",
+                "run_nangate45_flow.sh"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "2. [OpenROAD GUI] Open Interactive Layout & Timing Viewer",
+            "type": "process",
+            "command": "wsl.exe",
+            "args": [
+                "-d",
+                "Ubuntu",
+                "--cd",
+                "${workspaceFolder}/asic",
+                "--",
+                "bash",
+                "scripts/launch_openroad_gui.sh"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "dedicated"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "3. [KLayout GUI] Open Final 45nm GDSII Layout",
+            "type": "process",
+            "command": "wsl.exe",
+            "args": [
+                "-d",
+                "Ubuntu",
+                "--cd",
+                "${workspaceFolder}/asic",
+                "--",
+                "bash",
+                "scripts/launch_klayout_gds.sh"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "dedicated"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "4. [Simulation] Run Testbench & Open GTKWave Waveform",
+            "type": "shell",
+            "command": "${workspaceFolder}/tb/run_gtkwave.bat",
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        }
+    ]
+}

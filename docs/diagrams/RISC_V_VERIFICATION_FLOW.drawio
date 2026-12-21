@@ -1,0 +1,124 @@
+<mxfile host="app.diagrams.net" modified="2026-12-17T03:50:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="riscv-verif-flow" name="Verification Architecture">
+    <mxGraphModel dx="960" dy="520" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="520" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sva" value="SVA (bind)&lt;br&gt;Verilator 5.020 compiled only&lt;br&gt;(6 assertions: A1–A6)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f7f7f7;strokeColor=#000000;strokeWidth=1.8;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="360" y="20" width="240" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="stim" value="stimulus&lt;br&gt;directed T01–T18&lt;br&gt;random: 3 seeds × 500 (.hex)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.8;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="145" width="240" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="dut" value="DUT&lt;br&gt;PROCESSOR_PIPELINE&lt;br&gt;(IFU + DATAPATH 5 tầng RV32I)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f7f7f7;strokeColor=#000000;strokeWidth=1.8;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="360" y="145" width="240" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="demo" value="interactive demo&lt;br&gt;RISC-V-Demo-App (.exe)&lt;br&gt;Icarus Verilog 12.0 + GTKWave" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.8;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="680" y="145" width="240" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="pill_stim" value="stim/*.hex" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#000000;strokeWidth=1.8;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="110" y="260" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pill_rtl" value="rtl_*.txt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#000000;strokeWidth=1.8;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="315" y="260" width="95" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="gold" value="golden model&lt;br&gt;Python 3 RV32I ISA&lt;br&gt;32 regs + 64×32 RAM cross-check" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.8;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="320" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="chk" value="checker&lt;br&gt;8 runtime properties&lt;br&gt;(P1–P8, 0 failures)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.8;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="360" y="320" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="cov" value="coverage&lt;br&gt;37/37 RV32I • 4/4 Fwd paths&lt;br&gt;Stall, Branch, JAL/JALR, Mem" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.8;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="680" y="320" width="240" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="logs" value="logs: summary.log • golden.log • sva.log • checker_*.log • coverage_*.log&lt;br&gt;golden match 21/21 (1.646 lệnh, 0 sai lệch) • 8/8 properties • 37/37 RV32I • 6/6 SVA → PASS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f7f7f7;strokeColor=#000000;strokeWidth=1.8;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="434" width="880" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="w_sva_dut" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.6;dashed=1;dashPattern=5 4;startArrow=classic;startFill=1;endArrow=classic;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="98" as="sourcePoint" />
+            <mxPoint x="480" y="145" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="w_stim_dut" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.6;startArrow=none;startFill=0;endArrow=classic;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="280" y="188" as="sourcePoint" />
+            <mxPoint x="360" y="188" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="w_demo_dut" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.6;startArrow=classic;startFill=1;endArrow=classic;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="680" y="188" as="sourcePoint" />
+            <mxPoint x="600" y="188" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="w_stim_p" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.6;startArrow=none;startFill=0;endArrow=classic;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="160" y="231" as="sourcePoint" />
+            <mxPoint x="160" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="w_p_gold" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.6;startArrow=none;startFill=0;endArrow=classic;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="160" y="290" as="sourcePoint" />
+            <mxPoint x="160" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="w_dut_rtl" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.6;startArrow=none;startFill=0;endArrow=classic;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="415" y="231" as="sourcePoint" />
+            <mxPoint x="362" y="260" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="415" y="246" />
+              <mxPoint x="362" y="246" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="w_rtl_gold" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.6;startArrow=none;startFill=0;endArrow=classic;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="362" y="290" as="sourcePoint" />
+            <mxPoint x="215" y="320" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="362" y="305" />
+              <mxPoint x="215" y="305" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="w_dut_chk" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.6;startArrow=none;startFill=0;endArrow=classic;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="231" as="sourcePoint" />
+            <mxPoint x="480" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="w_dut_cov" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.6;startArrow=none;startFill=0;endArrow=classic;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="555" y="231" as="sourcePoint" />
+            <mxPoint x="800" y="320" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="555" y="275" />
+              <mxPoint x="800" y="275" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="w_gold_logs" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.6;startArrow=none;startFill=0;endArrow=classic;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="160" y="404" as="sourcePoint" />
+            <mxPoint x="160" y="434" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="w_chk_logs" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.6;startArrow=none;startFill=0;endArrow=classic;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="404" as="sourcePoint" />
+            <mxPoint x="480" y="434" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="w_cov_logs" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.6;startArrow=none;startFill=0;endArrow=classic;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="800" y="404" as="sourcePoint" />
+            <mxPoint x="800" y="434" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,392 @@
+{
+  "ok": true,
+  "tools": {
+    "simulator": "Icarus Verilog version 12.0 (devel) (s20150603-1110-g18392a46)",
+    "sva": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "golden_model": "Python 3 RV32I ISA Reference Model"
+  },
+  "directed_count": 18,
+  "random_suites": 3,
+  "random_instructions": 1500,
+  "total_instructions_tested": 1646,
+  "golden_suites_passed": 21,
+  "golden_suites_total": 21,
+  "golden_mismatches": 0,
+  "properties_passed": 8,
+  "properties_total": 8,
+  "property_failures": 0,
+  "properties": [
+    {
+      "id": "P1",
+      "key": "P1_x0_zero",
+      "description": "P1: Thanh ghi x0 luôn đọc về 0x00000000",
+      "checks": 2080,
+      "failures": 0,
+      "passed": true
+    },
+    {
+      "id": "P2",
+      "key": "P2_pc_align",
+      "description": "P2: Bộ đếm lệnh PC luôn căn chỉnh 4 byte (PC[1:0] == 2'b00)",
+      "checks": 2059,
+      "failures": 0,
+      "passed": true
+    },
+    {
+      "id": "P3",
+      "key": "P3_reset",
+      "description": "P3: Reset giữ PC=0 và khóa mọi thao tác ghi REG/RAM",
+      "checks": 63,
+      "failures": 0,
+      "passed": true
+    },
+    {
+      "id": "P4",
+      "key": "P4_load_use_stall",
+      "description": "P4: Load-Use Stall giữ nguyên PC và chèn NOP vào ID/EX",
+      "checks": 6,
+      "failures": 0,
+      "passed": true
+    },
+    {
+      "id": "P5",
+      "key": "P5_branch_flush",
+      "description": "P5: Rẽ nhánh/nhảy ưu tiên xóa IF/ID và ID/EX, bỏ qua stall",
+      "checks": 172,
+      "failures": 0,
+      "passed": true
+    },
+    {
+      "id": "P6",
+      "key": "P6_mem_mutex",
+      "description": "P6: Bộ nhớ dữ liệu không đồng thời vừa đọc vừa ghi",
+      "checks": 2059,
+      "failures": 0,
+      "passed": true
+    },
+    {
+      "id": "P7",
+      "key": "P7_fwd_legality",
+      "description": "P7: Tín hiệu Forwarding hợp lệ (!= 2'b11 và không forward từ x0)",
+      "checks": 2059,
+      "failures": 0,
+      "passed": true
+    },
+    {
+      "id": "P8",
+      "key": "P8_no_x_state",
+      "description": "P8: Không phát sinh trạng thái X/Z trên đường điều khiển & PC",
+      "checks": 2122,
+      "failures": 0,
+      "passed": true
+    }
+  ],
+  "coverage": {
+    "rv32i_hit": 37,
+    "rv32i_total": 37,
+    "covered_insts": [
+      "LUI",
+      "AUIPC",
+      "JAL",
+      "JALR",
+      "BEQ",
+      "BNE",
+      "BLT",
+      "BGE",
+      "BLTU",
+      "BGEU",
+      "LB",
+      "LH",
+      "LW",
+      "LBU",
+      "LHU",
+      "SB",
+      "SH",
+      "SW",
+      "ADDI",
+      "SLTI",
+      "SLTIU",
+      "XORI",
+      "ORI",
+      "ANDI",
+      "SLLI",
+      "SRLI",
+      "SRAI",
+      "ADD",
+      "SUB",
+      "SLL",
+      "SLT",
+      "SLTU",
+      "XOR",
+      "SRL",
+      "SRA",
+      "OR",
+      "AND"
+    ],
+    "missing_insts": [],
+    "events": {
+      "FWD_EX_EX": 77,
+      "FWD_WB_EX": 98,
+      "FWD_WB_MEM": 44,
+      "FWD_WB_ID": 75,
+      "STALL_LOAD_USE": 6,
+      "BR_TAKEN": 49,
+      "BR_NOTTAKEN": 52,
+      "JAL": 38,
+      "JALR": 1,
+      "MEM_BYTE": 108,
+      "MEM_HALF": 129,
+      "MEM_WORD": 81
+    },
+    "forwarding_paths_hit": 4
+  },
+  "sva": {
+    "ok": true,
+    "tool": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "assertions_count": 6,
+    "assertions": [
+      "A1_pc_word_aligned",
+      "A2_mem_rw_mutex",
+      "A3_fwd_sel_legal",
+      "A4_branch_overrides_stall",
+      "A5_stall_freezes_pc",
+      "A6_reset_safe_state"
+    ],
+    "elapsed_ms": 5925.9
+  },
+  "suites": [
+    {
+      "name": "T01_x0_protection",
+      "category": "directed",
+      "description": "Bảo vệ x0 cứng bằng 0 qua mọi lệnh ghi",
+      "instruction_count": 6,
+      "gold_steps": 8,
+      "final_pc_hex": "0x00000028",
+      "passed": true,
+      "diff_count": 0,
+      "diffs": []
+    },
+    {
+      "name": "T02_rtype_arith",
+      "category": "directed",
+      "description": "Kiểm chứng nhóm R-type ADD, SUB, SLT, SLTU",
+      "instruction_count": 8,
+      "gold_steps": 10,
+      "final_pc_hex": "0x00000030",
+      "passed": true,
+      "diff_count": 0,
+      "diffs": []
+    },
+    {
+      "name": "T03_rtype_logic_shift",
+      "category": "directed",
+      "description": "Kiểm chứng AND, OR, XOR, SLL, SRL, SRA",
+      "instruction_count": 9,
+      "gold_steps": 11,
+      "final_pc_hex": "0x00000034",
+      "passed": true,
+      "diff_count": 0,
+      "diffs": []
+    },
+    {
+      "name": "T04_itype_alu",
+      "category": "directed",
+      "description": "Kiểm chứng ADDI, SLTI, SLTIU, XORI, ORI, ANDI",
+      "instruction_count": 8,
+      "gold_steps": 10,
+      "final_pc_hex": "0x00000030",
+      "passed": true,
+      "diff_count": 0,
+      "diffs": []
+    },
+    {
+      "name": "T05_itype_shifts",
+      "category": "directed",
+      "description": "Kiểm chứng SLLI, SRLI, SRAI trên số dương và âm",
+      "instruction_count": 7,
+      "gold_steps": 9,
+      "final_pc_hex": "0x0000002c",
+      "passed": true,
+      "diff_count": 0,
+      "diffs": []
+    },
+    {
+      "name": "T06_lui_auipc",
+      "category": "directed",
+      "description": "Kiểm chứng LUI và AUIPC (nạp 20 bit cao + PC hiện tại)",
+      "instruction_count": 4,
+      "gold_steps": 6,
+      "final_pc_hex": "0x00000020",
+      "passed": true,
+      "diff_count": 0,
+      "diffs": []
+    },
+    {
+      "name": "T07_mem_word_sw_lw",
+      "category": "directed",
+      "description": "Kiểm chứng SW và LW trên nhiều địa chỉ RAM",
+      "instruction_count": 8,
+      "gold_steps": 10,
+      "final_pc_hex": "0x00000030",
+      "passed": true,
+      "diff_count": 0,
+      "diffs": []
+    },
+    {
+      "name": "T08_mem_half_sh_lh_lhu",
+      "category": "directed",
+      "description": "Kiểm chứng SH, LH (có dấu), LHU (không dấu)",
+      "instruction_count": 8,
+      "gold_steps": 10,
+      "final_pc_hex": "0x00000030",
+      "passed": true,
+      "diff_count": 0,
+      "diffs": []
+    },
+    {
+      "name": "T09_mem_byte_sb_lb_lbu",
+      "category": "directed",
+      "description": "Kiểm chứng SB, LB (có dấu), LBU (không dấu) cả 4 byte lane",
+      "instruction_count": 11,
+      "gold_steps": 13,
+      "final_pc_hex": "0x0000003c",
+      "passed": true,
+      "diff_count": 0,
+      "diffs": []
+    },
+    {
+      "name": "T10_fwd_ex_to_ex",
+      "category": "directed",
+      "description": "Kiểm chứng Forwarding EX/MEM -> EX đạt 0 stall",
+      "instruction_count": 5,
+      "gold_steps": 7,
+      "final_pc_hex": "0x00000024",
+      "passed": true,
+      "diff_count": 0,
+      "diffs": []
+    },
+    {
+      "name": "T11_fwd_memwb_to_ex",
+      "category": "directed",
+      "description": "Kiểm chứng Forwarding MEM/WB -> EX (khoảng cách 2 lệnh)",
+      "instruction_count": 5,
+      "gold_steps": 7,
+      "final_pc_hex": "0x00000024",
+      "passed": true,
+      "diff_count": 0,
+      "diffs": []
+    },
+    {
+      "name": "T12_fwd_wb_to_mem_lw_sw",
+      "category": "directed",
+      "description": "Kiểm chứng Forwarding WB -> MEM cho cặp LW theo sau SW",
+      "instruction_count": 5,
+      "gold_steps": 7,
+      "final_pc_hex": "0x00000024",
+      "passed": true,
+      "diff_count": 0,
+      "diffs": []
+    },
+    {
+      "name": "T13_fwd_wb_to_id_bypass",
+      "category": "directed",
+      "description": "Kiểm chứng Bypass nội bộ WB -> ID trong REG_FILE (khoảng cách 3 chu kỳ)",
+      "instruction_count": 4,
+      "gold_steps": 6,
+      "final_pc_hex": "0x00000020",
+      "passed": true,
+      "diff_count": 0,
+      "diffs": []
+    },
+    {
+      "name": "T14_load_use_stall",
+      "category": "directed",
+      "description": "Kiểm chứng phát hiện Load-Use Hazard (đúng 1 nhịp stall)",
+      "instruction_count": 5,
+      "gold_steps": 7,
+      "final_pc_hex": "0x00000024",
+      "passed": true,
+      "diff_count": 0,
+      "diffs": []
+    },
+    {
+      "name": "T15_no_false_stall_non_consumer",
+      "category": "directed",
+      "description": "Kiểm chứng không phát sinh stall giả với LUI/AUIPC/JAL",
+      "instruction_count": 5,
+      "gold_steps": 7,
+      "final_pc_hex": "0x00000024",
+      "passed": true,
+      "diff_count": 0,
+      "diffs": []
+    },
+    {
+      "name": "T16_branches_all_6",
+      "category": "directed",
+      "description": "Kiểm chứng đủ 6 lệnh rẽ nhánh BEQ, BNE, BLT, BGE, BLTU, BGEU",
+      "instruction_count": 16,
+      "gold_steps": 12,
+      "final_pc_hex": "0x00000050",
+      "passed": true,
+      "diff_count": 0,
+      "diffs": []
+    },
+    {
+      "name": "T17_jump_jal_jalr",
+      "category": "directed",
+      "description": "Kiểm chứng nhảy không điều kiện JAL và JALR (có xóa bit LSB)",
+      "instruction_count": 8,
+      "gold_steps": 6,
+      "final_pc_hex": "0x00000030",
+      "passed": true,
+      "diff_count": 0,
+      "diffs": []
+    },
+    {
+      "name": "T18_fibonacci_stress",
+      "category": "directed",
+      "description": "Kiểm chứng chương trình gốc 25 lệnh tính Fibonacci F(6)=8",
+      "instruction_count": 24,
+      "gold_steps": 46,
+      "final_pc_hex": "0x00000070",
+      "passed": true,
+      "diff_count": 0,
+      "diffs": []
+    },
+    {
+      "name": "rand_seed_42",
+      "category": "random",
+      "description": "500 lệnh RV32I ngẫu nhiên (seed=42)",
+      "instruction_count": 500,
+      "gold_steps": 465,
+      "final_pc_hex": "0x000007e0",
+      "passed": true,
+      "diff_count": 0,
+      "diffs": []
+    },
+    {
+      "name": "rand_seed_1337",
+      "category": "random",
+      "description": "500 lệnh RV32I ngẫu nhiên (seed=1337)",
+      "instruction_count": 500,
+      "gold_steps": 479,
+      "final_pc_hex": "0x000007e0",
+      "passed": true,
+      "diff_count": 0,
+      "diffs": []
+    },
+    {
+      "name": "rand_seed_2026",
+      "category": "random",
+      "description": "500 lệnh RV32I ngẫu nhiên (seed=2026)",
+      "instruction_count": 500,
+      "gold_steps": 447,
+      "final_pc_hex": "0x000007e0",
+      "passed": true,
+      "diff_count": 0,
+      "diffs": []
+    }
+  ],
+  "elapsed_ms": 9527.1,
+  "logs_dir": "D:\\hoctap\\ki 7\\do_an_thiet_ke_1\\Risc_v_Pipeline\\verification\\logs"
+}

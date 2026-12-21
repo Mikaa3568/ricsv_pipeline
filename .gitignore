@@ -10,3 +10,8 @@ work/
 transcript
 *.wlf
 *.vcd
+
+# Python & Icarus Verilog build artifacts
+__pycache__/
+*.pyc
+*.vvp
